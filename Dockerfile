@@ -13,6 +13,12 @@ RUN npm install
 # Copy the rest of the application files
 COPY . .
 
+# Accept build args for Supabase credentials
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
+ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
+
 # Build the Vite project
 RUN npm run build
 

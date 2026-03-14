@@ -38,7 +38,11 @@ A modern, beautifully designed web application for tracking your daily moods. Bu
    ```
 
 3. **Database Configuration:**
-   The app connects to a Supabase project via `src/supabaseClient.js`. Ensure the URL and public anon key are valid.
+   The application requires Supabase credentials to run. Create a `.env` file in the root directory of the project and add your credentials:
+   ```env
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
 4. **Start the development server:**
    ```bash
@@ -51,8 +55,16 @@ A modern, beautifully designed web application for tracking your daily moods. Bu
 You can easily run this application in an isolated Docker container using Nginx to serve the static files.
 
 1. **Build the Docker image:**
+   Since the application requires Supabase credentials during the build step, you must pass them as build arguments. You can load them directly from your `.env` file:
    ```bash
-   docker build -t mood-tracker .
+   # Load the environment variables
+   set -a && source .env && set +a
+   
+   # Build the image
+   docker build \
+     --build-arg VITE_SUPABASE_URL="$VITE_SUPABASE_URL" \
+     --build-arg VITE_SUPABASE_ANON_KEY="$VITE_SUPABASE_ANON_KEY" \
+     -t mood-tracker .
    ```
 
 2. **Run the container:**
